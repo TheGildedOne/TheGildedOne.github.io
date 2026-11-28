@@ -132,6 +132,9 @@ ALIASES = {
     "rex-nemorensis": ["rex Nemorensis", "Golden Bough"],
     "lapis-niger": ["Lapis Niger"],
     "sibylline-oracles": ["Sibylline Oracles"],
+    "jupiter-dolichenus": ["Jupiter Dolichenus"],
+    "pharmakos-scapegoat": ["pharmakos", "Thargelia"],
+    "herculaneum-scrolls": ["Herculaneum scrolls", "Herculaneum papyri", "Villa of the Papyri"],
 }
 
 # Phrases too generic to be a good anchor even when they match a post's keyword.
