@@ -1034,5 +1034,47 @@
     "avif": "/static/img/sibylline-oracles.avif",
     "avif_700": "/static/img/sibylline-oracles-700.avif",
     "share": "/static/img/sibylline-oracles-share.jpg"
+  },
+  "jupiter-dolichenus": {
+    "file": "/static/img/jupiter-dolichenus.jpg",
+    "alt": "A white marble statuette of a bearded god in a Phrygian cap and Roman armour, standing on the back of a bull, with a short Greek inscription cut into the base.",
+    "caption": "Jupiter Dolichenus in the Louvre: the soldier's armour, the eastern cap, and the bull he is almost never shown without.",
+    "credit": "Marie-Lan Nguyen",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jupiter_Dolichenus_Louvre_AO7446.jpg",
+    "width": 1400,
+    "height": 2100,
+    "card": "/static/img/jupiter-dolichenus-card.jpg",
+    "avif": "/static/img/jupiter-dolichenus.avif",
+    "avif_700": "/static/img/jupiter-dolichenus-700.avif",
+    "share": "/static/img/jupiter-dolichenus-share.jpg"
+  },
+  "pharmakos-scapegoat": {
+    "file": "/static/img/pharmakos-scapegoat.jpg",
+    "alt": "Pale limestone cliffs dropping straight into deep blue sea at the southern tip of the island of Lefkada, with green scrub on the headland above.",
+    "caption": "The cliffs at Cape Lefkatas, below the site of Apollo's temple. Strabo says a condemned man was thrown from here each year, with birds tied to him to break the fall.",
+    "credit": "Alf van Beem",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Most_south_and_west_point_of_Lefkada_island,_near_Apollo_temple,_pic6.JPG",
+    "width": 1400,
+    "height": 1050,
+    "card": "/static/img/pharmakos-scapegoat-card.jpg",
+    "avif": "/static/img/pharmakos-scapegoat.avif",
+    "avif_700": "/static/img/pharmakos-scapegoat-700.avif",
+    "share": "/static/img/pharmakos-scapegoat-share.jpg"
+  },
+  "herculaneum-scrolls": {
+    "file": "/static/img/herculaneum-scrolls.jpg",
+    "alt": "A blackened, flattened strip of carbonised papyrus mounted on paper inside a wooden frame labelled Papyrus 1521, with handwritten notes in ink around it.",
+    "caption": "Herculaneum papyrus 1521 in the British Library, opened in the Naples papyrus workshop and sent to England. This is what a successful unrolling looked like.",
+    "credit": "unknown, held at British Library",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Heruclaneum_Papyrus_1521_f001r,_British_Library_01.jpg",
+    "width": 1400,
+    "height": 1003,
+    "card": "/static/img/herculaneum-scrolls-card.jpg",
+    "avif": "/static/img/herculaneum-scrolls.avif",
+    "avif_700": "/static/img/herculaneum-scrolls-700.avif",
+    "share": "/static/img/herculaneum-scrolls-share.jpg"
   }
 }

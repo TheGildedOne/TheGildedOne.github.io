@@ -318,6 +318,18 @@ PICKS = {
         "File:04 2022 Roma (Arco di Trionfo di Tito- Bassorilievi) FO228685 bis Photo by Paolo Villa.jpg",
         "A weathered marble relief inside a Roman arch: a procession of men in wreaths carrying a large seven-branched lampstand and other objects on poles, beneath a coffered vault.",
         "Spoils from the Temple in Jerusalem, including the menorah, carried in Titus' triumph of 71 CE. Relief on the Arch of Titus in Rome, built after 81 CE."),
+    "jupiter-dolichenus": (
+        "File:Jupiter Dolichenus Louvre AO7446.jpg",
+        "A white marble statuette of a bearded god in a Phrygian cap and Roman armour, standing on the back of a bull, with a short Greek inscription cut into the base.",
+        "Jupiter Dolichenus in the Louvre: the soldier's armour, the eastern cap, and the bull he is almost never shown without."),
+    "pharmakos-scapegoat": (
+        "File:Most south and west point of Lefkada island, near Apollo temple, pic6.JPG",
+        "Pale limestone cliffs dropping straight into deep blue sea at the southern tip of the island of Lefkada, with green scrub on the headland above.",
+        "The cliffs at Cape Lefkatas, below the site of Apollo's temple. Strabo says a condemned man was thrown from here each year, with birds tied to him to break the fall."),
+    "herculaneum-scrolls": (
+        "File:Heruclaneum Papyrus 1521 f001r, British Library 01.jpg",
+        "A blackened, flattened strip of carbonised papyrus mounted on paper inside a wooden frame labelled Papyrus 1521, with handwritten notes in ink around it.",
+        "Herculaneum papyrus 1521 in the British Library, opened in the Naples papyrus workshop and sent to England. This is what a successful unrolling looked like."),
 }
 
 
