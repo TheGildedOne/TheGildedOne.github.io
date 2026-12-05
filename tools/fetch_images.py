@@ -330,6 +330,18 @@ PICKS = {
         "File:Heruclaneum Papyrus 1521 f001r, British Library 01.jpg",
         "A blackened, flattened strip of carbonised papyrus mounted on paper inside a wooden frame labelled Papyrus 1521, with handwritten notes in ink around it.",
         "Herculaneum papyrus 1521 in the British Library, opened in the Naples papyrus workshop and sent to England. This is what a successful unrolling looked like."),
+    "artemidorus-dream-book": (
+        "File:Bronze head of Hypnos (god of sleep), 1st - 2nd century AD, copy of a Hellenistic original, found at Civitella d'Arno (near Perugia, Italy), British Museum, London (15104634374).jpg",
+        "A bronze head of a young man with curly hair, a single bird's wing sprouting from his right temple, displayed in a museum case.",
+        "Hypnos, the god of sleep, with a wing at his temple. Roman bronze of the first or second century CE, found at Civitella d'Arno, now in the British Museum: the same age as Artemidorus' book."),
+    "secret-gospel-of-mark": (
+        "File:Aerial view of Mar Saba 01.jpg",
+        "An aerial view of a walled monastery of pale stone buildings and domes built down the side of a steep, dry desert gorge.",
+        "Mar Saba in the Kidron valley east of Bethlehem, founded in the fifth century. Morton Smith said he found the letter in its tower library in 1958."),
+    "carmen-arvale": (
+        "File:Casa dei Vettii - Larario.jpg",
+        "A painted household shrine set into a yellow wall, with two columns and a pediment framing a figure in a toga between two dancing youths raising drinking horns, above a coiled painted snake.",
+        "The household shrine in the House of the Vettii at Pompeii: the genius of the house between two dancing Lares. The Arval hymn's first words call on the Lares for help."),
 }
 
 

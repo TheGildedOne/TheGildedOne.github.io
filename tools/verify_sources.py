@@ -157,6 +157,11 @@ ISBN_FOR = {
     # Passed the title search until 2026-11-07, then scored 0.00 on two runs in a row;
     # Open Library files it as plain "The Etruscan language". Added 2026-11-07.
     "The Etruscan Language: An Introduction": "0-7190-5540-7",
+    # Thonemann's study and the Hammond/Thonemann translation (both OUP, 2020). The
+    # first scored 0.00 on the title search; ISBNs from OUP's own catalogue pages.
+    # Added 2026-12-05.
+    "An Ancient Dream Manual: Artemidorus' The Interpretation of Dreams": "978-0-19-884382-5",
+    "Artemidorus: The Interpretation of Dreams": "978-0-19-879795-1",
 }
 
 # Entries naming a physical object or document rather than a publication.
