@@ -16,7 +16,7 @@ itself; the sections below are for when you want to change something.
 | **Writing** | Saturdays, 10:00 local | A scheduled Claude task following `WRITING-LOOP.md` |
 | **Indexing** | every deploy | Sitemap + IndexNow ping to Bing for pages that changed |
 | **Watching** | daily, and each Saturday | `monitor.yml` checks due posts are live |
-| **Search data** | Saturdays, 06:00 UTC | The private repo [veiled-antiquity-data](https://github.com/TheGildedOne/veiled-antiquity-data) pulls Search Console, checks indexing, and writes the report the loop reads with `python tools/seo_data.py report` |
+| **Search data** | Fridays, 19:23 UTC | The private repo [veiled-antiquity-data](https://github.com/TheGildedOne/veiled-antiquity-data) pulls Search Console, checks indexing, and writes the report the loop reads with `python tools/seo_data.py report` |
 
 Nothing here needs a person. Posts are committed with **future dates** and `build.py --live`
 holds them back until due, so there are always several days between a post being written and

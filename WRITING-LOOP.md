@@ -77,12 +77,12 @@ python tools/seo_data.py report
 
 Search Console data, the indexing check and the log of page changes live in the private repo
 `TheGildedOne/veiled-antiquity-data`, not here: this repo is public, and Imran wants nothing
-piling up on his machine. A GitHub job refreshes them every Saturday at 06:00 UTC and writes
+piling up on his machine. A GitHub job refreshes them every Friday evening (19:23 UTC) and writes
 this report; the command prints it without saving anything. Its sections feed steps 1b
 (topic ideas), 7c (pages to improve, and how earlier changes went) and 8 (indexing).
 
-Check the date on its first line. If it is not today, or a section says the key is missing,
-the weekly job failed: carry on with the writing, and say so at the top of your report.
+Check the date on its first line. It should be yesterday (Friday) or today. If it is older, or
+a section says the key is missing, the weekly job failed: carry on with the writing, and say so at the top of your report.
 
 ### 1b. Top up the queue if it is running low
 

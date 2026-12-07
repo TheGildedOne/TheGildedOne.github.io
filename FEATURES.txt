@@ -5,7 +5,7 @@ A plain-English list of everything the site and the Saturday writing loop do on 
 own, and the few things that still need you. Kept up to date whenever any of it changes.
 For the detailed procedure the writer follows, see WRITING-LOOP.md.
 
-Last updated: 31 October 2026
+Last updated: 7 December 2026
 
 
 THE WEEK AT A GLANCE
@@ -15,7 +15,7 @@ THE WEEK AT A GLANCE
                                       live and subscribers are emailed
   Every day     18:05 UTC             A check that every due post is actually on the site,
                                       and that the writing loop is still producing
-  Saturday      06:00 UTC             Search Console data and indexing are refreshed on
+  Friday        19:23 UTC             Search Console data and indexing are refreshed on
                                       GitHub and a weekly SEO report is written
   Saturday      10:00 (your time)     The writing loop runs on your PC: three new posts,
                                       link backfill, one existing page improved, report
@@ -75,7 +75,7 @@ verified, a topic rests on one contested paper, or anything touches money or the
 ----------------------------------------
 
 Runs in the private repo TheGildedOne/veiled-antiquity-data, so your search data is not
-public (the site repo is) and none of it is stored on your PC. Every Saturday it:
+public (the site repo is) and none of it is stored on your PC. Every Friday evening it:
 
   - Pulls 90 days of Search Console data, plus the last 28 days page by page.
   - Keeps a dated weekly snapshot, which is what lets changes be measured over time.
@@ -161,6 +161,10 @@ Nothing is pushed unless these pass:
 
 CHANGE LOG
 ----------
+
+  7 Dec 2026   Weekly SEO job moved from Saturday 06:00 UTC to Friday 19:23 UTC. GitHub
+               was starting it 7-9 hours late, after the loop had already read the
+               previous week's report.
 
   31 Oct 2026  Search data and indexing moved to a private GitHub repo with a weekly job.
                Loop now improves one existing page each week and measures the result.
