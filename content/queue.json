@@ -542,7 +542,7 @@
       "title": "The Altar on Mount Lykaion",
       "keyword": "mount lykaion",
       "category": "mystery-cults",
-      "status": "pending",
+      "status": "written",
       "angle": "Plato and Pausanias both hint that the secret sacrifice to Zeus on Mount Lykaion in Arcadia involved human flesh and turned whoever ate it into a wolf; Pausanias refuses to describe it. The ash altar excavated since 2004 has produced animal bones, and in 2016 a teenage burial that was reported worldwide as a human sacrifice. Hughes (1991) and Burkert (Homo Necans) read the literary evidence very differently. Links to lykosoura-despoina and vestal-virgins-buried-alive."
     },
     {
@@ -550,7 +550,7 @@
       "title": "Hermes Thrice-Great and the Dating That Broke Him",
       "keyword": "corpus hermeticum",
       "category": "magic-and-ritual",
-      "status": "pending",
+      "status": "written",
       "angle": "Renaissance readers took the Greek treatises attributed to Hermes Trismegistus as the wisdom of an Egyptian older than Moses, until Isaac Casaubon showed in 1614 that they were written in the Roman period. The swing back since Fowden (1986) is that their Egyptian roots are real after all; Copenhaver (1992) and Bull (2018) weigh how far. Nag Hammadi Codex VI added Hermetic texts no one knew. Links to nag-hammadi-library and greek-magical-papyri."
     },
     {
@@ -558,7 +558,7 @@
       "title": "The Day They Took an Axe to Serapis",
       "keyword": "serapeum of alexandria",
       "category": "lost-and-suppressed",
-      "status": "pending",
+      "status": "written",
       "angle": "In 391 a Christian crowd under Bishop Theophilus stormed the Serapeum and a soldier struck the colossal statue of Serapis, whose fall was supposed to end the world. Rufinus and Eunapius tell it from opposite sides; whether any books were still there is the question tied to the Library of Alexandria myth. McKenzie, Gibson and Reyes (JRS 2004) reconstructed the site from excavation. Links to library-of-alexandria-what-was-lost and sack-of-eleusis-396."
     },
     {
@@ -568,6 +568,102 @@
       "category": "oracles-and-divination",
       "status": "pending",
       "angle": "The Historia Augusta says Hadrian learned he would be emperor by opening Virgil at random, and the practice ran on into Charles I's reign. But the Historia Augusta is the most unreliable source in Latin, and Syme showed much of it is invented; the solid evidence for book-divination comes from Christian sortes and gospel lot books (Klingshirn 2002, Luijendijk and Klingshirn 2019). Links to sortes-praeneste and sortes-astrampsychi."
+    },
+    {
+      "slug": "lindow-man",
+      "title": "The Man in the Peat Cutter's Conveyor",
+      "keyword": "lindow man",
+      "category": "magic-and-ritual",
+      "status": "pending",
+      "angle": "Lindow Man, found in a Cheshire bog in 1984, was struck on the head, garrotted and had his throat cut, and was promptly read as a Druid 'triple death' sacrifice (Ross and Robins 1989). Briggs (1995) and Joy (2009) argue the injuries may be fewer and the ritual reading is built on Tacitus, Caesar and Lucan, all hostile outsiders. Links to pharmakos-scapegoat and vestal-virgins-buried-alive."
+    },
+    {
+      "slug": "pyrgi-tablets",
+      "title": "Three Gold Sheets in a Temple Drain",
+      "keyword": "pyrgi tablets",
+      "category": "lost-and-suppressed",
+      "status": "pending",
+      "angle": "Three gold sheets found folded and buried at the Etruscan sanctuary of Pyrgi in 1964 carry the same dedication in Etruscan and Phoenician, the nearest thing to a bilingual key Etruscan has. They still do not unlock the language, and the claim that they prove sacred prostitution at Pyrgi rests on one disputed reading (Schmitz 1995; Bonfante and Bonfante 2002). Links to etruscan-language-lost and liber-linteus."
+    },
+    {
+      "slug": "london-mithraeum",
+      "title": "The Heads Buried Under the Temple Floor",
+      "keyword": "london mithraeum",
+      "category": "mystery-cults",
+      "status": "pending",
+      "angle": "When W. F. Grimes dug the Walbrook Mithraeum in 1954, the finest sculptures, including the head of Mithras, had been deliberately buried in pits beneath the floor. Whether worshippers hid them from Christians or the cult was wound down and the building turned to another god is still argued (Shepherd 1998; Toynbee 1986). Links to mithras-tauroctony-decoded and mithraism-seven-grades."
+    },
+    {
+      "slug": "amphiareion-oropos",
+      "title": "Sleeping on a Ram's Skin at Oropos",
+      "keyword": "amphiareion oropos",
+      "category": "oracles-and-divination",
+      "status": "pending",
+      "angle": "At the Amphiareion, a dead warrior-seer swallowed by the earth answered consultants in dreams after they sacrificed a ram and slept on its fleece (Pausanias 1.34; sacred law IG VII 235). Herodotus says Croesus tested him; how a war hero became a healing oracle is the open question (Petrakos 1968; Sineux 2007; Renberg 2017). Links to dream-incubation-asclepius and oracle-trophonius."
+    },
+    {
+      "slug": "gospel-of-judas",
+      "title": "The Gospel That Was Translated Twice",
+      "keyword": "gospel of judas",
+      "category": "lost-and-suppressed",
+      "status": "pending",
+      "angle": "Irenaeus named a Gospel of Judas around 180; a Coptic copy surfaced on the antiquities market in the 1970s, rotted in a Long Island safe deposit box, and was published by National Geographic in 2006 with Judas as hero. DeConick (2007) argued the translation got the key passages wrong and Judas is a demon; Pagels and King (2007) read it differently again. Links to nag-hammadi-library and secret-gospel-of-mark."
+    },
+    {
+      "slug": "bath-curse-tablets",
+      "title": "Who Stole Docimedis's Gloves?",
+      "keyword": "bath curse tablets",
+      "category": "magic-and-ritual",
+      "status": "pending",
+      "angle": "Some 130 lead tablets thrown into the sacred spring at Bath ask Sulis Minerva to punish thieves of cloaks, gloves and coins. Tomlin's edition (1988) and Adams (JRS 1992) show the writing of ordinary Britons, but two tablets in an unknown, possibly British Celtic language and the 'whether pagan or Christian' formula remain unexplained. Links to ancient-curse-tablets and ancient-binding-spells-law."
+    },
+    {
+      "slug": "porta-maggiore-basilica",
+      "title": "The Basilica Buried Under the Railway",
+      "keyword": "porta maggiore basilica",
+      "category": "mystery-cults",
+      "status": "pending",
+      "angle": "A railway subsidence in 1917 opened an underground stucco-covered basilica of the first century CE beside the Via Praenestina. Carcopino (1927) called it the meeting place of a Neopythagorean sect and tied it to the Statilius Taurus magic trial in Tacitus (Annals 12.59); others see a tomb or nymphaeum that was never used (Bendinelli 1927; Beard, North and Price 1998). Links to hippasus-pythagorean-secret and astrologers-expelled-rome."
+    },
+    {
+      "slug": "ephesia-grammata",
+      "title": "Six Words That Beat a Wrestler",
+      "keyword": "ephesia grammata",
+      "category": "magic-and-ritual",
+      "status": "pending",
+      "angle": "Askion, kataskion, lix, tetrax, damnameneus, aision: the Ephesian Letters were said to be carved on Artemis's statue, and a story told by later lexicographers says an Ephesian wrestler was unbeatable while he wore them. McCown (1923) and Bernabé (2013) trace them back to a hexameter charm, which makes them less mysterious and more interesting. Links to getty-hexameters and greek-magical-gems."
+    },
+    {
+      "slug": "lupercal-cave",
+      "title": "The Cave Under Augustus's House",
+      "keyword": "lupercal cave",
+      "category": "lost-and-suppressed",
+      "status": "pending",
+      "angle": "In 2007 a probe under the Palatine found a decorated vaulted chamber that Carandini announced as the Lupercal, where the wolf nursed Romulus and Remus. Others, among them La Regina and Coarelli, said it was a Neronian nymphaeum in the wrong place. The Lupercalia itself outlived paganism until Pope Gelasius attacked it around 494 (Wiseman 1995; North 2008). Links to lapis-niger and rex-nemorensis."
+    },
+    {
+      "slug": "olbia-bone-tablets",
+      "title": "Life, Death, Life: The Bone Plaques of Olbia",
+      "keyword": "olbia bone tablets",
+      "category": "mystery-cults",
+      "status": "pending",
+      "angle": "Small bone plaques from fifth-century BCE Olbia on the Black Sea read 'life death life' and 'Orphikoi', the earliest use of the word. West (ZPE 1982) and Graf and Johnston (2007) disagree over what they were for, and Herodotus (4.79) sets a Scythian king's Bacchic initiation in the same city. Links to orphic-gold-tablets and derveni-papyrus."
+    },
+    {
+      "slug": "larzac-tablet",
+      "title": "The Witches of Larzac",
+      "keyword": "larzac tablet",
+      "category": "magic-and-ritual",
+      "status": "pending",
+      "angle": "A lead plaque found in 1983 in a woman's grave at L'Hospitalet-du-Larzac carries the longest text in Gaulish, naming a group of women and apparently binding them. Lejeune and colleagues (1985) read it as one set of women cursing another; Lambert (2003) and Mees (2009) disagree on almost every line. Links to ancient-curse-tablets and love-spell-doll-louvre."
+    },
+    {
+      "slug": "druids-roman-empire",
+      "title": "The Grove on Mona",
+      "keyword": "druids roman empire",
+      "category": "lost-and-suppressed",
+      "status": "pending",
+      "angle": "Tacitus (Annals 14.30) describes Roman soldiers frozen at the sight of Druids and black-robed women on Anglesey in 60 CE, then cutting down the groves. Pliny (30.13) and Suetonius (Claudius 25.5) say Druidism was banned, but whether Rome suppressed a religion or a political network, and whether the human sacrifice charge is true, is disputed (Webster 1999; Hutton 2009; Aldhouse-Green 2010). Links to astrologers-expelled-rome and books-augustus-burned."
     }
   ]
 }

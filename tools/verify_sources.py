@@ -153,6 +153,9 @@ ISBN_FOR = {
     "Corpus Cultus Iovis Sabazii, Volume III: Conclusions": "90-04-08974-8",
     "The Materiality of Magic": "978-3-7705-5725-7",
     "The Getty Hexameters: Poetry, Magic, and Mystery in Ancient Selinous": "978-0-19-966410-8",
+    # Christian H. Bull (Brill, 2018; Religions in the Graeco-Roman World 186).
+    # Title search scored 0.00 on 2026-12-12; ISBN from Brill retailer listings.
+    "The Tradition of Hermes Trismegistus: The Egyptian Priestly Figure as a Teacher of Hellenized Wisdom": "978-90-04-37081-4",
     # Bonfante and Bonfante, revised edition (Manchester University Press, 2002).
     # Passed the title search until 2026-11-07, then scored 0.00 on two runs in a row;
     # Open Library files it as plain "The Etruscan language". Added 2026-11-07.

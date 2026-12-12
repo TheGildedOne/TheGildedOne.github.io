@@ -342,6 +342,18 @@ PICKS = {
         "File:Casa dei Vettii - Larario.jpg",
         "A painted household shrine set into a yellow wall, with two columns and a pediment framing a figure in a toga between two dancing youths raising drinking horns, above a coiled painted snake.",
         "The household shrine in the House of the Vettii at Pompeii: the genius of the house between two dancing Lares. The Arval hymn's first words call on the Lares for help."),
+    "mount-lykaion-zeus": (
+        "File:Altar of Zeus at Mount Lykaion, Lyka15.jpg",
+        "Weathered white stone blocks lying in dry grass on a mountain slope, with a wide view over hills and a plain far below.",
+        "Ancient blocks high on Mount Lykaion, with Arcadia spread out below. Pausanias said most of the Peloponnese could be seen from the altar of Zeus."),
+    "corpus-hermeticum": (
+        "File:Thoth-baboon-British-Museum.jpg",
+        "A massive seated baboon carved from pale brown quartzite, with its paws resting on its knees, in a museum gallery.",
+        "Thoth as a baboon, quartzite, about 1400 BCE, now in the British Museum. The Greeks of Egypt called him Hermes, and the Hermetic books speak in his name."),
+    "serapeum-alexandria": (
+        "File:Serapis Pio-Clementino Inv689 n2.jpg",
+        "A white marble bust of a bearded, curly-haired god wearing a tall cylindrical basket on his head.",
+        "Serapis with the grain basket on his head: a Roman marble copy of the type made famous by the cult statue at Alexandria. Vatican Museums."),
 }
 
 
