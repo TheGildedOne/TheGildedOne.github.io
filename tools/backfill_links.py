@@ -138,6 +138,9 @@ ALIASES = {
     "artemidorus-dream-book": ["Oneirocritica", "Artemidorus of Daldis"],
     "secret-gospel-of-mark": ["Secret Gospel of Mark", "Secret Mark", "Mar Saba"],
     "carmen-arvale": ["Carmen Arvale", "Arval Brothers", "Arval Brethren"],
+    "mount-lykaion-zeus": ["Mount Lykaion", "Zeus Lykaios"],
+    "corpus-hermeticum": ["Corpus Hermeticum", "Hermes Trismegistus", "Hermetica"],
+    "serapeum-alexandria": ["Serapeum"],
 }
 
 # Phrases too generic to be a good anchor even when they match a post's keyword.
