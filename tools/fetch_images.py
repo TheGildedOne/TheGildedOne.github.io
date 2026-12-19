@@ -354,6 +354,18 @@ PICKS = {
         "File:Serapis Pio-Clementino Inv689 n2.jpg",
         "A white marble bust of a bearded, curly-haired god wearing a tall cylindrical basket on his head.",
         "Serapis with the grain basket on his head: a Roman marble copy of the type made famous by the cult statue at Alexandria. Vatican Museums."),
+    "sortes-vergilianae": (
+        "File:Vergilius Vaticanus (Vat. lat. 3225), fol 52r - wm removed.jpg",
+        "A late Roman manuscript painting in a red border: a woman and a warrior holding a golden branch stand by a small tiled building, while pale naked figures wrestle, walk and rest beside horses and a chariot in a meadow.",
+        "Aeneas, holding the golden bough, comes with the Sibyl to the Elysian Fields: the Vatican Virgil, a manuscript of the fourth or fifth century. Hadrian's lines come from the next pages of Book 6."),
+    "lindow-man": (
+        "File:Lindow Man.jpg",
+        "The dark brown, flattened body of a man preserved in peat, lying on his side on a bed of peat in a museum display case.",
+        "Lindow Man in the British Museum. The peat dissolved much of his bone but kept his skin, hair, beard and last meal."),
+    "pyrgi-tablets": (
+        "File:The Pyrgi tablets.jpg",
+        "Three crumpled rectangular sheets of gold side by side, covered in lines of small incised letters, with nail holes punched around their edges.",
+        "The Pyrgi tablets, about 500 BCE: the Phoenician sheet on the left, the two Etruscan sheets beside it. Photographed on loan to an exhibition in Bologna; their home is the Villa Giulia in Rome."),
 }
 
 

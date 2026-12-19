@@ -1160,5 +1160,47 @@
     "avif": "/static/img/serapeum-alexandria.avif",
     "avif_700": "/static/img/serapeum-alexandria-700.avif",
     "share": "/static/img/serapeum-alexandria-share.jpg"
+  },
+  "sortes-vergilianae": {
+    "file": "/static/img/sortes-vergilianae.jpg",
+    "alt": "A late Roman manuscript painting in a red border: a woman and a warrior holding a golden branch stand by a small tiled building, while pale naked figures wrestle, walk and rest beside horses and a chariot in a meadow.",
+    "caption": "Aeneas, holding the golden bough, comes with the Sibyl to the Elysian Fields: the Vatican Virgil, a manuscript of the fourth or fifth century. Hadrian's lines come from the next pages of Book 6.",
+    "credit": "Unknown; minor digital restoration by UndercoverClassicist.",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vergilius_Vaticanus_(Vat._lat._3225),_fol_52r_-_wm_removed.jpg",
+    "width": 1400,
+    "height": 852,
+    "card": "/static/img/sortes-vergilianae-card.jpg",
+    "avif": "/static/img/sortes-vergilianae.avif",
+    "avif_700": "/static/img/sortes-vergilianae-700.avif",
+    "share": "/static/img/sortes-vergilianae-share.jpg"
+  },
+  "lindow-man": {
+    "file": "/static/img/lindow-man.jpg",
+    "alt": "The dark brown, flattened body of a man preserved in peat, lying on his side on a bed of peat in a museum display case.",
+    "caption": "Lindow Man in the British Museum. The peat dissolved much of his bone but kept his skin, hair, beard and last meal.",
+    "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lindow_Man.jpg",
+    "width": 1400,
+    "height": 933,
+    "card": "/static/img/lindow-man-card.jpg",
+    "avif": "/static/img/lindow-man.avif",
+    "avif_700": "/static/img/lindow-man-700.avif",
+    "share": "/static/img/lindow-man-share.jpg"
+  },
+  "pyrgi-tablets": {
+    "file": "/static/img/pyrgi-tablets.jpg",
+    "alt": "Three crumpled rectangular sheets of gold side by side, covered in lines of small incised letters, with nail holes punched around their edges.",
+    "caption": "The Pyrgi tablets, about 500 BCE: the Phoenician sheet on the left, the two Etruscan sheets beside it. Photographed on loan to an exhibition in Bologna; their home is the Villa Giulia in Rome.",
+    "credit": "O.Mustafin",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Pyrgi_tablets.jpg",
+    "width": 1400,
+    "height": 950,
+    "card": "/static/img/pyrgi-tablets-card.jpg",
+    "avif": "/static/img/pyrgi-tablets.avif",
+    "avif_700": "/static/img/pyrgi-tablets-700.avif",
+    "share": "/static/img/pyrgi-tablets-share.jpg"
   }
 }
