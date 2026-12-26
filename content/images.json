@@ -1202,5 +1202,47 @@
     "avif": "/static/img/pyrgi-tablets.avif",
     "avif_700": "/static/img/pyrgi-tablets-700.avif",
     "share": "/static/img/pyrgi-tablets-share.jpg"
+  },
+  "london-mithraeum": {
+    "file": "/static/img/london-mithraeum.jpg",
+    "alt": "A white marble head of a curly-haired young man in a soft pointed cap, with a visible break across the neck.",
+    "caption": "The head of Mithras found at Walbrook in September 1954, joined to the neck that was cut through before burial. London Museum.",
+    "credit": "Carole Raddato",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Phrygian_cap_Walbrook_Mithraeum_in_Londinium.jpg",
+    "width": 1400,
+    "height": 2090,
+    "card": "/static/img/london-mithraeum-card.jpg",
+    "avif": "/static/img/london-mithraeum.avif",
+    "avif_700": "/static/img/london-mithraeum-700.avif",
+    "share": "/static/img/london-mithraeum-share.jpg"
+  },
+  "amphiareion-oropos": {
+    "file": "/static/img/amphiareion-oropos.jpg",
+    "alt": "Low courses of weathered stone blocks, the remains of a large altar, among pine trees in a wooded valley.",
+    "caption": "The great altar of the Amphiareion. Men slept in the part of the dormitory to the east of it, women to the west.",
+    "credit": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Remains_of_the_altar_at_the_Sanctuary_of_Ampiaraos_in_Oropos_on_July_24,_2020.jpg",
+    "width": 1400,
+    "height": 933,
+    "card": "/static/img/amphiareion-oropos-card.jpg",
+    "avif": "/static/img/amphiareion-oropos.avif",
+    "avif_700": "/static/img/amphiareion-oropos-700.avif",
+    "share": "/static/img/amphiareion-oropos-share.jpg"
+  },
+  "gospel-of-judas": {
+    "file": "/static/img/gospel-of-judas.jpg",
+    "alt": "A brown, torn papyrus page with holes and ragged edges, covered in lines of neat Coptic handwriting.",
+    "caption": "Codex Tchacos, page 33: the opening of the Gospel of Judas, in Coptic.",
+    "credit": "WolfgangRieger",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Codex_Tchacos_p33.jpg",
+    "width": 1314,
+    "height": 2026,
+    "card": "/static/img/gospel-of-judas-card.jpg",
+    "avif": "/static/img/gospel-of-judas.avif",
+    "avif_700": "/static/img/gospel-of-judas-700.avif",
+    "share": "/static/img/gospel-of-judas-share.jpg"
   }
 }

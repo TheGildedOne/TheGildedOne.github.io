@@ -120,6 +120,14 @@ VERIFIED_BY_HAND = {
         "L'Antiquite Classique 65 (1996) on Persee, which gives the count of "
         "124 texts used in the post. Cited as a whole volume, no pages. "
         "Checked 2026-10-03.",
+    "The Temple of Mithras, London: Excavations by W. F. Grimes and A. Williams at the Walbrook":
+        "John Shepherd, English Heritage Archaeological Report 12 (1998), ISBN "
+        "1-85074-628-1. Open Library holds that ISBN, but files it as 'Temple of "
+        "Mithras, London (English Heritage)', so ISBN_FOR scores it 0.60 and "
+        "fails it. Full title, author and ISBN confirmed from the heading of the "
+        "Journal of Roman Archaeology review of the book, and listed in the DAI "
+        "Zenon catalogue. Not read directly. Cited whole, no pages. "
+        "Checked 2026-12-26.",
 }
 
 # Books the title search misses but Open Library does hold. Give the ISBN and

@@ -366,6 +366,18 @@ PICKS = {
         "File:The Pyrgi tablets.jpg",
         "Three crumpled rectangular sheets of gold side by side, covered in lines of small incised letters, with nail holes punched around their edges.",
         "The Pyrgi tablets, about 500 BCE: the Phoenician sheet on the left, the two Etruscan sheets beside it. Photographed on loan to an exhibition in Bologna; their home is the Villa Giulia in Rome."),
+    "london-mithraeum": (
+        "File:Phrygian cap Walbrook Mithraeum in Londinium.jpg",
+        "A white marble head of a curly-haired young man in a soft pointed cap, with a visible break across the neck.",
+        "The head of Mithras found at Walbrook in September 1954, joined to the neck that was cut through before burial. London Museum."),
+    "amphiareion-oropos": (
+        "File:Remains of the altar at the Sanctuary of Ampiaraos in Oropos on July 24, 2020.jpg",
+        "Low courses of weathered stone blocks, the remains of a large altar, among pine trees in a wooded valley.",
+        "The great altar of the Amphiareion. Men slept in the part of the dormitory to the east of it, women to the west."),
+    "gospel-of-judas": (
+        "File:Codex Tchacos p33.jpg",
+        "A brown, torn papyrus page with holes and ragged edges, covered in lines of neat Coptic handwriting.",
+        "Codex Tchacos, page 33: the opening of the Gospel of Judas, in Coptic."),
 }
 
 
