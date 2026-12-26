@@ -144,6 +144,9 @@ ALIASES = {
     "sortes-vergilianae": ["Sortes Vergilianae", "Sortes Virgilianae", "Virgilian lots", "Vergilian lots"],
     "lindow-man": ["Lindow Man", "Lindow Moss"],
     "pyrgi-tablets": ["Pyrgi tablets", "Pyrgi"],
+    "london-mithraeum": ["London Mithraeum", "Walbrook"],
+    "amphiareion-oropos": ["Amphiareion", "Oropos", "Amphiaraos", "Amphiaraus"],
+    "gospel-of-judas": ["Gospel of Judas", "Codex Tchacos"],
 }
 
 # Phrases too generic to be a good anchor even when they match a post's keyword.
