@@ -130,11 +130,43 @@ for page in pages:
         else:
             errors.append(f"{rel}: unrecognised internal link {href}")
 
-# 6. every post is linked from the homepage
-home = (DIST / "index.html").read_text(encoding="utf-8")
+# 6. every post is listed on the All Articles page and on one topic page.
+#
+# The home page used to list every post and this checked that. Since 2026-12-30 it
+# shows only recent ones, so these two pages are what keep older posts reachable.
+# The home page has the opposite rule now: it must not creep back into a full index.
+listing = (DIST / "archive" / "index.html").read_text(encoding="utf-8")
+topic_pages = "".join(p.read_text(encoding="utf-8")
+                      for p in sorted((DIST / "category").glob("*/index.html")))
 for slug in slugs:
-    if f'href="/posts/{slug}/"' not in home:
-        errors.append(f"index.html: post not linked from homepage: {slug}")
+    checked += 2
+    if f'<a href="/posts/{slug}/"><time' not in listing:
+        errors.append(f"archive/index.html: post not listed: {slug}")
+    if f'class="card-link" href="/posts/{slug}/"' not in topic_pages:
+        errors.append(f"category pages: post not listed on any topic: {slug}")
+home = (DIST / "index.html").read_text(encoding="utf-8")
+checked += 1
+on_home = len(set(re.findall(r'href="/posts/([a-z0-9-]+)/"', home)))
+if on_home > 12:
+    errors.append(f"index.html: links {on_home} posts, the front page should stay at 12 or fewer")
+
+# 6b. no markup showing as text.
+#
+# Until 2026-12-30 seven live posts showed readers "&mdash;" or "<em>" spelled out,
+# because entities and tags in the metadata were escaped a second time.
+for page in pages:
+    html = re.sub(r"<script\b.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
+    checked += 1
+    seen_raw = re.findall(r"&amp;#?\w+;|&lt;/?(?:em|strong|a|i|b)\b", html)
+    if seen_raw:
+        errors.append(f"{page.relative_to(DIST).as_posix()}: raw markup visible to readers "
+                      f"({', '.join(sorted(set(seen_raw)))})")
+for _slug, _img_data in json.loads((Path(__file__).parent / "content" / "images.json")
+                                   .read_text(encoding="utf-8")).items():
+    checked += 1
+    _credit = _img_data.get("credit", "")
+    if "\n" in _credit or len(_credit) > 120 or re.search(r"^(.{4,})\1$", _credit):
+        errors.append(f"images.json: garbled credit for {_slug}: {_credit[:60]!r}")
 
 # 7. no em dashes from this date on.
 #

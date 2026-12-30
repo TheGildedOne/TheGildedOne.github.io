@@ -152,7 +152,8 @@ def render(template: str, ctx: dict) -> str:
     # Analytics and ad scripts belong on every page, so they default in here
     # rather than being threaded through each call site.
     ctx = {"head_extra": analytics_head() + adsense_head(), "og_image": "",
-           "consent_banner": consent_banner_html(), "consent_link": consent_link_html(), **ctx}
+           "consent_banner": consent_banner_html(), "consent_link": consent_link_html(),
+           "topics_nav": topics_nav_html(), **ctx}
 
     def sub(m):
         key = m.group(1).strip()
@@ -168,6 +169,20 @@ def load_template(name: str) -> str:
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
+
+
+def rich(s: str) -> str:
+    """Escape text but keep the simple emphasis tags FAQ answers are written with."""
+    return re.sub(r"&lt;(/?(?:em|strong))&gt;", r"<\1>", esc(s))
+
+
+def page_title(seo_title: str) -> str:
+    """The search title, with the site name only where Google has room to show it.
+
+    Google cuts titles at roughly 60 to 65 characters. Until 2026-12-30 the name
+    was always added, which pushed 45 of 63 live titles past that."""
+    full = f"{seo_title} | {SITE['title']}"
+    return esc(full if len(full) <= 65 else seo_title)
 
 
 def strip_unpublished_links(body: str, live_slugs: set) -> str:
@@ -255,6 +270,13 @@ def load_posts() -> list:
                          "focus_keyword", "tags", "date", "dek"):
             if required not in meta:
                 raise ValueError(f"{path.name}: missing metadata field '{required}'")
+        # Authors write entities (&ndash;, &eacute;) in these fields by habit from the
+        # body. They are escaped again on output, so until 2026-12-30 readers saw
+        # "&mdash;" spelled out on seven live posts. Decode them once, here.
+        for field in ("title", "seo_title", "description", "dek"):
+            meta[field] = html.unescape(meta[field])
+        meta["tags"] = [html.unescape(t) for t in meta["tags"]]
+        meta["faq"] = [[html.unescape(q), html.unescape(a)] for q, a in meta.get("faq", [])]
         if meta["category"] not in CATEGORIES:
             raise ValueError(f"{path.name}: unknown category '{meta['category']}'")
         if len(meta["seo_title"]) > 62:
@@ -273,12 +295,21 @@ def load_posts() -> list:
 # --------------------------------------------------------------- site pieces
 
 def nav_html(active: str = "") -> str:
-    items = [("/", "Home"), ("/start-here/", "Start Here"), ("/archive/", "Archive"),
-             ("/about/", "About")]
+    items = [("/start-here/", "Start Here"), ("/archive/", "All Articles"), ("/about/", "About")]
     out = []
     for href, label in items:
         cur = ' aria-current="page"' if href == active else ""
         out.append(f'<a href="{href}"{cur}>{label}</a>')
+    out.append('<a class="nav-cta" href="/#signup-h">Subscribe</a>')
+    return "".join(out)
+
+
+def topics_nav_html(active: str = "") -> str:
+    """The four themes, on every page. `active` is the category being shown."""
+    out = []
+    for cslug, cname in CATEGORIES.items():
+        cur = ' aria-current="true"' if cslug == active else ""
+        out.append(f'<a href="/category/{cslug}/"{cur}>{esc(cname)}</a>')
     return "".join(out)
 
 
@@ -566,30 +597,81 @@ def card_html(p: dict) -> str:
 </article>"""
 
 
+RELATED_SHOWN = 4
+
+
+# How many articles the home page lists under the newest one. Six fills two rows of three.
+HOME_RECENT = 6
+
+# The picture on each topic tile: a post in that category whose image reads at a glance.
+TOPIC_IMAGES = {
+    "mystery-cults": "villa-of-the-mysteries-frescoes",
+    "magic-and-ritual": "love-spell-doll-louvre",
+    "lost-and-suppressed": "damnatio-memoriae",
+    "oracles-and-divination": "delphi-pythia",
+}
+
+# Three ways in for a first-time reader, shown on the home page.
+NEW_HERE = ["ancient-mystery-cults-guide", "library-of-alexandria-what-was-lost",
+            "ancient-curse-tablets"]
+
+
+def topics_html(posts: list) -> str:
+    tiles = []
+    for cslug, cname in CATEGORIES.items():
+        group = [p for p in posts if p["category"] == cslug]
+        if not group:
+            continue
+        img = IMAGES.get(TOPIC_IMAGES[cslug], {}).get("card") or (group[0].get("image") or {}).get("card")
+        thumb = (f'<img src="{img}" alt="" width="520" height="300" loading="lazy" decoding="async">'
+                 if img else "")
+        count = f"{len(group)} article{'s' if len(group) != 1 else ''}"
+        tiles.append(f'<li><a href="/category/{cslug}/">{thumb}<span class="topic-text">'
+                     f'<span class="topic-name">{esc(cname)}</span>'
+                     f'<span class="topic-blurb">{CATEGORY_BLURBS[cslug]}</span>'
+                     f'<span class="topic-count">{count}<span class="arrow">&rarr;</span></span></span></a></li>')
+    return ('<section aria-labelledby="topics-h"><h2 class="section-label" id="topics-h">Browse by topic</h2>'
+            f'<ul class="topic-grid">{"".join(tiles)}</ul></section>')
+
+
+def new_here_html(posts: list) -> str:
+    live = {p["slug"]: p for p in posts}
+    rows = "".join(
+        f'<li><a href="{live[s]["path"]}"><span class="sh-title">{esc(live[s]["title"])}</span>'
+        f'<span class="sh-dek">{esc(live[s]["dek"])}</span></a></li>' for s in NEW_HERE if s in live)
+    if not rows:
+        return ""
+    return ('<section aria-labelledby="new-h"><h2 class="section-label" id="new-h">New here? Three good places to begin</h2>'
+            f'<ul class="sh-list sh-row">{rows}</ul>'
+            '<p class="see-all"><a href="/start-here/">More places to start<span class="arrow">&rarr;</span></a></p></section>')
+
+
 def related_html(post: dict, posts: list) -> str:
-    """Pick up to 3 related posts: explicit `related` slugs first, then same category."""
+    """Four related posts, in three rounds.
+
+    The post's own `related` picks; then newer posts that picked this one, so an
+    old article points forward at new ones without anyone editing it; then
+    whatever in the same category shares the most tags."""
     by_slug = {p["slug"]: p for p in posts}
+    tags = set(post["tags"])
+    picked = [by_slug[s] for s in post.get("related", []) if s in by_slug]
+    pointing_here = [p for p in reversed(posts) if post["slug"] in p.get("related", [])]
+    same_category = sorted((p for p in reversed(posts) if p["category"] == post["category"]),
+                           key=lambda p: -len(tags & set(p["tags"])))
     chosen, seen = [], {post["slug"]}
-    for slug in post.get("related", []):
-        if slug in by_slug and slug not in seen:
-            chosen.append(by_slug[slug]); seen.add(slug)
-    for p in posts:
-        if len(chosen) >= 3:
-            break
-        if p["slug"] not in seen and p["category"] == post["category"]:
-            chosen.append(p); seen.add(p["slug"])
-    for p in posts:
-        if len(chosen) >= 3:
+    for p in picked + pointing_here + same_category + list(reversed(posts)):
+        if len(chosen) >= RELATED_SHOWN:
             break
         if p["slug"] not in seen:
-            chosen.append(p); seen.add(p["slug"])
+            chosen.append(p)
+            seen.add(p["slug"])
 
     if not chosen:
         return ""
     cards = "\n".join(
         f'<li><a href="{p["path"]}"><span class="rel-cat">{esc(CATEGORIES[p["category"]])}</span>'
         f'<span class="rel-title">{esc(p["title"])}</span></a></li>'
-        for p in chosen[:3]
+        for p in chosen
     )
     return f'<nav class="related" aria-labelledby="rel-h"><h2 id="rel-h">Continue the descent</h2><ul>{cards}</ul></nav>'
 
@@ -701,7 +783,7 @@ def faq_html(p: dict) -> str:
     if not p.get("faq"):
         return ""
     rows = "\n".join(
-        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+        f"<details><summary>{esc(q)}</summary><p>{rich(a)}</p></details>"
         for q, a in p["faq"]
     )
     return f'<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people actually ask</h2>{rows}</section>'
@@ -765,7 +847,7 @@ def build_site(posts: list):
 
         page = render(base, {
             "lang": SITE["lang"],
-            "page_title": esc(p["seo_title"]) + " | " + esc(SITE["title"]),
+            "page_title": page_title(p["seo_title"]),
             "description": esc(p["description"]),
             "canonical": p["url"],
             "og_type": "article",
@@ -775,7 +857,7 @@ def build_site(posts: list):
             "twitter": SITE["twitter"],
             "locale": SITE["locale"],
             "jsonld": jsonld_post(p),
-            "nav": nav_html(),
+            "nav": nav_html(), "topics_nav": topics_nav_html(p["category"]),
             "body_class": "is-post",
             "content": article,
             "year": datetime.now().year,
@@ -787,14 +869,18 @@ def build_site(posts: list):
         (out / "index.html").write_text(page, encoding="utf-8")
 
     # ---- home
+    # A front page, not a full index. Until 2026-12-30 it listed every post, which
+    # at 63 posts was a 35,000px scroll on a phone. Everything is still two clicks
+    # away through the topics and /archive/; check.py makes sure of that.
     home = f"""<header class="hero">
-  <p class="hero-kicker">{esc(SITE['tagline'])}</p>
   <h1>Veiled<span class="hero-break"> </span>Antiquity</h1>
   <p class="hero-dek">{esc(SITE['description'])}</p>
+  <p class="hero-actions"><a class="btn btn-solid" href="/start-here/">New here? Start here</a><a class="btn" href="/archive/">Browse all {len(posts)} articles</a></p>
 </header>"""
 
     if posts:
-        lead, rest = posts[0], list(reversed(posts[1:]))  # pillar guide stays first; the rest run newest first
+        newest_first = list(reversed(posts))
+        lead, rest = newest_first[0], newest_first[1:1 + HOME_RECENT]
         lead_img = lead.get("image")
         # The first thing a phone paints on the home page. Until 2026-10-01 this
         # was the bare full-size JPEG (596 KB) while every post page served the
@@ -805,22 +891,25 @@ def build_site(posts: list):
                       f'fetchpriority="high" decoding="async"></picture>') if lead_img else ""
         home += f"""
 <section class="lead" aria-labelledby="lead-h">
-  <p class="section-label" id="lead-h">If you read one thing</p>
+  <h2 class="section-label" id="lead-h">Newest article</h2>
   <a class="lead-link" href="{lead['path']}">
     {lead_thumb}
     <div class="lead-text">
-      <h2>{esc(lead['title'])}</h2>
+      <p class="card-meta"><span class="cat">{esc(CATEGORIES[lead['category']])}</span><time datetime="{lead['dt'].date()}">{lead['dt'].strftime("%d %B %Y")}</time></p>
+      <h3>{esc(lead['title'])}</h3>
       <p>{esc(lead['dek'])}</p>
-      <p class="card-more">Read the guide<span class="arrow">&rarr;</span><span class="rt">{lead['read_minutes']} min</span></p>
+      <p class="card-more">Read<span class="arrow">&rarr;</span><span class="rt">{lead['read_minutes']} min</span></p>
     </div>
   </a>
 </section>"""
         if rest:
             home += f"""
 <section aria-labelledby="recent-h">
-  <p class="section-label" id="recent-h">Latest pieces</p>
+  <h2 class="section-label" id="recent-h">Recent articles</h2>
   <div class="grid">{"".join(card_html(p) for p in rest)}</div>
+  <p class="see-all"><a href="/archive/">See all {len(posts)} articles<span class="arrow">&rarr;</span></a></p>
 </section>"""
+        home += topics_html(posts) + new_here_html(posts)
     else:
         home += '<p class="section-label">The first piece publishes shortly.</p>'
 
@@ -858,21 +947,27 @@ def build_site(posts: list):
         if not group:
             continue
         rows = "\n".join(
-            f'<li><a href="{p["path"]}"><time datetime="{p["dt"].date()}">{p["dt"].strftime("%d %b")}</time>'
+            f'<li data-find="{esc((p["title"] + " " + p["dek"] + " " + " ".join(p["tags"])).lower())}">'
+            f'<a href="{p["path"]}"><time datetime="{p["dt"].date()}">{p["dt"].strftime("%d %b %Y")}</time>'
             f'<span class="arch-title">{esc(p["title"])}</span></a></li>' for p in reversed(group)
         )
-        blocks.append(f'<section id="{cslug}"><h2><a href="/category/{cslug}/">{esc(cname)}</a></h2>'
+        blocks.append(f'<section class="arch-group" id="{cslug}"><h2><a href="/category/{cslug}/">{esc(cname)}</a></h2>'
                       f'<ul class="arch">{rows}</ul></section>')
 
     (DIST / "archive").mkdir(parents=True, exist_ok=True)
     (DIST / "archive" / "index.html").write_text(render(base, {
-        "lang": SITE["lang"], "page_title": f"Archive | {SITE['title']}",
+        "lang": SITE["lang"], "page_title": f"All Articles | {SITE['title']}",
         "description": "Every piece published on Veiled Antiquity, grouped by theme: mystery cults, magic and ritual, suppressed knowledge, and oracles.",
         "canonical": SITE["url"] + "/archive/", "og_type": "website", "og_image": og_image(),
-        "og_title": "The Veiled Antiquity Archive", "site_name": esc(SITE["title"]), "twitter": SITE["twitter"],
-        "locale": SITE["locale"], "jsonld": json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Archive", "url": SITE["url"] + "/archive/", "isPartOf": {"@id": SITE["url"] + "#website"}}, ensure_ascii=False), "nav": nav_html("/archive/"),
+        "og_title": "Every Veiled Antiquity Article", "site_name": esc(SITE["title"]), "twitter": SITE["twitter"],
+        "locale": SITE["locale"], "jsonld": json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Articles", "url": SITE["url"] + "/archive/", "isPartOf": {"@id": SITE["url"] + "#website"}}, ensure_ascii=False), "nav": nav_html("/archive/"),
         "body_class": "is-page",
-        "content": f'<header class="page-head"><h1>Archive</h1><p class="hero-dek">Everything published so far, grouped by theme, newest first.</p></header>{"".join(blocks)}',
+        "content": (f'<header class="page-head"><h1>All articles</h1><p class="hero-dek">All {len(posts)} pieces published so far, grouped by topic, newest first.</p></header>'
+                    # Hidden until filter.js runs, so nobody without JavaScript gets a dead box.
+                    '<div class="finder" hidden><label for="find">Find an article</label>'
+                    '<input id="find" type="search" placeholder="Try Delphi, curse or Etruscan" autocomplete="off">'
+                    '<p class="find-status" role="status"></p></div>'
+                    f'{"".join(blocks)}<script src="/static/filter.js" defer></script>'),
         "year": datetime.now().year, "site_url": SITE["url"], "tagline": esc(SITE["tagline"]),
     }), encoding="utf-8")
 
@@ -936,7 +1031,8 @@ def build_site(posts: list):
                 "url": f"{SITE['url']}/category/{cslug}/",
                 "isPartOf": {"@id": SITE["url"] + "#website"},
             }, ensure_ascii=False, indent=2),
-            "nav": nav_html(), "body_class": "is-page", "content": content,
+            "nav": nav_html(), "topics_nav": topics_nav_html(cslug),
+            "body_class": "is-listing", "content": content,
             "year": datetime.now().year, "site_url": SITE["url"], "tagline": esc(SITE["tagline"]),
         }), encoding="utf-8")
 
@@ -1055,7 +1151,7 @@ def build_site(posts: list):
             picture = (f'<p><a href="{p["url"]}">'
                        f'<img src="{share}" alt="" style="max-width:100%;height:auto;"></a></p>')
 
-        body = (f'{picture}<p>{p["dek"]}</p>'
+        body = (f'{picture}<p>{esc(p["dek"])}</p>'
                 f'<p><a href="{p["url"]}">Read it on Veiled Antiquity &#8594;</a></p>')
 
         return f"""  <item>
@@ -1115,7 +1211,7 @@ def build_wxr(posts: list):
         body = p["body"]
         if p.get("faq"):
             body += "\n\n<h2>Questions people actually ask</h2>\n" + "\n".join(
-                f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in p["faq"])
+                f"<h3>{esc(q)}</h3>\n<p>{rich(a)}</p>" for q, a in p["faq"])
         if p.get("sources"):
             body += "\n\n<h2>Sources &amp; further reading</h2>\n<ul>\n" + "\n".join(
                 f"<li>{s}</li>" for s in p["sources"]) + "\n</ul>"

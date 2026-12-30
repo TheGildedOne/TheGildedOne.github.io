@@ -20,6 +20,11 @@ UA = "VeiledAntiquity-ImageFetch/1.0 (https://veiledantiquity.com; blog illustra
 OUT = Path(__file__).parent.parent / "static" / "img"
 MANIFEST = Path(__file__).parent.parent / "content" / "images.json"
 
+# For files whose Commons author field is not an author at all.
+CREDIT_OVERRIDE = {
+    "apollonius-of-tyana": "Biblioth\u00e8que nationale de France",
+}
+
 # slug -> (Commons file, alt text, caption)
 PICKS = {
     "ancient-necromancy": (
@@ -99,9 +104,9 @@ PICKS = {
         "A headless, armless marble statue of a winged woman in wind-blown drapery, standing on the prow of a ship.",
         "The Nike of Samothrace, unearthed in the Sanctuary of the Great Gods in 1863."),
     "bacchanalia-186-bce": (
-        "File:Senatus consultum de bacchanalibus.jpg",
-        "A rectangular bronze tablet densely inscribed with Latin text, its surface worn and pitted with age.",
-        "The Senatus consultum de Bacchanalibus. Found at Tiriolo in 1640, still readable."),
+        "File:Relief with Dancing Maenads-Uffizi.jpg",
+        "A marble relief of three women dancing in swirling robes, one of them raising a staff topped with a pine cone.",
+        "Dancing maenads, the followers of Bacchus, on a marble relief of the late first century BCE. Now in the Uffizi."),
     "books-augustus-burned": (
         "File:Augustus as Pontifex Maximus or Via Labicana Augustus (8591667948).jpg",
         "A marble statue of a man in a heavy toga with a fold of the cloth drawn up over his head, both forearms broken away, standing against a dark red wall.",
@@ -155,9 +160,9 @@ PICKS = {
         "Both faces of a Roman silver denarius: on the left a bearded head in profile wearing a diadem inscribed NVMA, on the right the prow of a galley with lettering above and below.",
         "Numa on a denarius struck for Pompey in 49 BCE, his name cut into the diadem. Seven centuries after his supposed reign, a Roman family was still advertising him as an ancestor."),
     "roman-augury-sacred-chickens": (
-        "File:Denarius reverse (FindID 66682).jpg",
-        "The reverse of a Roman silver denarius of Vespasian, showing a set of priestly religious implements including an augur's curved lituus staff.",
-        "A lituus on a denarius of Vespasian. The augur's badge of office, not a chicken in sight, and still the symbol the whole discipline ran on."),
+        "File:C. Minucius C. f. Augurinus Cr242-1.jpg",
+        "Both sides of a Roman silver denarius: the helmeted head of Roma, and a column with a robed figure on either side, the right-hand one holding a curved staff.",
+        "A Republican denarius of Gaius Minucius Augurinus. The figure on the right holds a lituus, the curved staff that was the augur's badge of office. Not a chicken in sight."),
     "cult-of-cybele-taurobolium": (
         "File:Taurobolic altar with Cybele and Attis (4th cent. A.D.) at the National Archaeological Museum of Athens on 2 January 2020.jpg",
         "A carved marble altar from the fourth century CE showing Cybele enthroned with her hand on the shoulder of Attis, flanked by pine trees.",
@@ -393,6 +398,15 @@ def strip_html(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
+def clean_credit(s):
+    """One tidy line. Commons often wraps an unknown author in hidden markup that
+    comes back doubled ("Unknown authorUnknown author"), and some museum uploads
+    put a whole catalogue entry in the author field."""
+    s = strip_html(s).split("\n")[0].strip()
+    s = re.sub(r"^(.{4,}?)\1$", r"\1", s)
+    return re.sub(r"\s+", " ", s)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -438,7 +452,7 @@ def main():
             "file": f"/static/img/{slug}.jpg",
             "alt": alt,
             "caption": caption,
-            "credit": strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown",
+            "credit": CREDIT_OVERRIDE.get(slug) or clean_credit(meta.get("Artist", {}).get("value", "")) or "Unknown",
             "licence": strip_html(meta.get("LicenseShortName", {}).get("value", "")) or "see source",
             "source": ii.get("descriptionurl", ""),
             "width": ii.get("thumbwidth") or ii.get("width"),
