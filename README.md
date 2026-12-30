@@ -12,7 +12,7 @@ itself; the sections below are for when you want to change something.
 
 | What | When | Where |
 |---|---|---|
-| **Publishing** | Mon / Wed / Fri, 09:05 UTC | GitHub Actions — rebuilds and deploys; posts appear on their own date |
+| **Publishing** | Mon / Wed / Fri, from 09:05 UTC | GitHub Actions — rebuilds and deploys; posts appear on their own date |
 | **Writing** | Saturdays, 10:00 local | A scheduled Claude task following `WRITING-LOOP.md` |
 | **Indexing** | every deploy | Sitemap + IndexNow ping to Bing for pages that changed |
 | **Watching** | daily, and each Saturday | `monitor.yml` checks due posts are live |

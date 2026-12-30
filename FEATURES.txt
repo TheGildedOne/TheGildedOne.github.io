@@ -5,7 +5,7 @@ A plain-English list of everything the site and the Saturday writing loop do on 
 own, and the few things that still need you. Kept up to date whenever any of it changes.
 For the detailed procedure the writer follows, see WRITING-LOOP.md.
 
-Last updated: 7 December 2026
+Last updated: 30 December 2026
 
 
 THE WEEK AT A GLANCE
@@ -13,6 +13,8 @@ THE WEEK AT A GLANCE
 
   Every day     09:05 and 15:05 UTC   The site rebuilds; any post whose date has come goes
                                       live and subscribers are emailed
+  Every day     7 other times         A quick look for a due post that is not live yet; it
+                                      publishes only if it finds one
   Every day     18:05 UTC             A check that every due post is actually on the site,
                                       and that the writing loop is still producing
   Friday        19:23 UTC             Search Console data and indexing are refreshed on
@@ -38,7 +40,8 @@ A scheduled Claude task on your PC, following WRITING-LOOP.md. Each run:
     question. Nothing speculative ("lost civilisations", "ancient aliens") ever.
   - Researches each of the next three topics on the web before writing. Never from memory.
   - Writes three posts of about 1,000 words in the house voice, with sources, FAQs, search
-    title and description, and 2 to 4 links to existing posts.
+    title and description, and 2 to 4 links to existing posts. The voice notes ask for
+    writing that sounds like a person, with the habits to avoid listed.
   - Finds a public-domain or Creative Commons image of the actual ancient object or site,
     and makes the resized, modern-format and social-share versions of it.
   - Checks every cited book and journal article really exists (Open Library, Crossref,
@@ -53,7 +56,7 @@ A scheduled Claude task on your PC, following WRITING-LOOP.md. Each run:
     it helped. Separate commit.
   - Reports to you: titles, dates, word counts, anything uncertain or cut for lack of
     evidence, the page it improved, results of earlier changes, and Google indexing.
-  - Deletes the built site from your PC (about 40 MB) so nothing piles up.
+  - Deletes the built site from your PC (about 60 MB) so nothing piles up.
 
 It stops and tells you rather than guessing when: the queue is empty, a source cannot be
 verified, a topic rests on one contested paper, or anything touches money or the design.
@@ -62,8 +65,9 @@ verified, a topic rests on one contested paper, or anything touches money or the
 2. PUBLISHING (GITHUB, AUTOMATIC)
 ---------------------------------
 
-  - Rebuilds and deploys the site twice a day. The second run is a backup in case GitHub
-    drops the first; it never publishes anything twice.
+  - Rebuilds and deploys the site twice a day, and checks at seven other times for a due
+    post that is not live yet. GitHub often starts these jobs hours late, so more start
+    times mean posts appear sooner. Nothing is ever published or emailed twice.
   - Also deploys straight away whenever anything is pushed.
   - Tells Bing (and so Copilot and other AI search) about new and changed pages at once
     through IndexNow, instead of waiting to be crawled.
@@ -82,7 +86,8 @@ public (the site repo is) and none of it is stored on your PC. Every Friday even
   - Asks Google, page by page, whether each page is indexed at its real address.
   - Suggests new topics from searches the site already gets impressions for.
   - Ranks existing pages that are close to page one, with the phrases people typed.
-  - Judges each logged page change: helped, hurt, no clear change, or too little traffic.
+  - Judges each logged page change against how the untouched pages moved over the same
+    weeks: helped, hurt, mixed, no clear change, or too little traffic.
   - Writes all of that to report.txt for the writing loop to read.
 
 If it fails, including if the Search Console key stops working, GitHub emails you.
@@ -96,6 +101,7 @@ Each of these turns a GitHub run red, and GitHub emails you:
   - A post whose date has passed is not actually on the live site.
   - The writing loop has not added a post for more than eight days.
   - Fewer than 35 days of scheduled posts are left.
+  - A newsletter email could not be sent.
   - The weekly SEO job failed or has no Search Console key.
 
 These run on GitHub's machines on purpose, so they still work if your PC is off or the
@@ -110,8 +116,14 @@ loop's scheduled task breaks.
   - Old newsletter links with tracking tags are sent on to the clean address, so Google
     stops indexing the tagged version.
   - Fast pages: self-hosted fonts, AVIF images sized for phones, social share cards.
-  - Related posts, previous and next, category pages, archive, and a hand-picked
-    Start Here page.
+  - A menu with Start Here, All Articles, About and Subscribe, and the four topics under it
+    on every page.
+  - A front page with the newest article, six recent ones, the four topics and three good
+    places to begin. It no longer lists everything.
+  - All Articles: every post grouped by topic, with a search box.
+  - Four related posts under each article. Older articles point forward to newer ones on
+    their own when a new post names them as related.
+  - Topic pages, previous and next, and a hand-picked Start Here page.
   - Newsletter signup block (Buttondown).
   - Google Analytics, which asks UK and EEA visitors for consent first.
   - Image credits rendered automatically, as the Creative Commons licences require.
@@ -126,7 +138,8 @@ Nothing is pushed unless these pass:
 
   - check.py: links, images (at least 1200px wide, AVIF, share card), alt text, search
     title and description lengths, structured data, headings, 2 to 4 internal links per
-    post, the focus phrase present in the search title or description, and no em dashes.
+    post, every post reachable from All Articles and its topic page, no stray code showing
+    in the text, tidy image credits, the focus phrase present in the search title or description, and no em dashes.
   - verify_sources.py: every modern book and journal article cited must be found in a
     real catalogue, or checked by ISBN.
 
@@ -161,6 +174,12 @@ Nothing is pushed unless these pass:
 
 CHANGE LOG
 ----------
+
+  30 Dec 2026  New front page, topic menu on every page, and a search box on All Articles.
+               Seven extra publishing checks a day, because posts were going live 8 to 10
+               hours late. Failed newsletter emails now raise an alarm. Page-change verdicts
+               are measured against the rest of the site. Writing notes for a more human
+               voice. Fixed stray code showing in seven posts and the unreadable footer links.
 
   7 Dec 2026   Weekly SEO job moved from Saturday 06:00 UTC to Friday 19:23 UTC. GitHub
                was starting it 7-9 hours late, after the loop had already read the

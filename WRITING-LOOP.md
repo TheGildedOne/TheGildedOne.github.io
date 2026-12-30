@@ -180,6 +180,42 @@ reference (a fuller note used to live in Claude's memory and did not survive the
 - **~1,000 words.** 1,300 is too long unless it has earned it.
 - Say "we don't know" plainly where that is the answer. It is usually the better story.
 
+**Sound like a person wrote it.** Imran asked for this on 2026-12-30, for every post from then
+on. It should read like somebody who finds this fascinating telling a friend about it, not like
+a well-made summary. Do not go back and rewrite older posts for this.
+
+Mostly that means breaking patterns. A reader spots a machine by its regularity, and these are
+the habits counted in the 30 newest posts that day:
+
+| Habit | How often | Instead |
+| --- | --- | --- |
+| Ending a paragraph on a short, clipped line for effect | 27 of 30 posts, 78 times | Twice a post at most. Let most paragraphs just stop when they are done |
+| Listing things in threes | 28 of 30 posts | Two things, or four, or pick the best one and describe it properly |
+| "Nobody knows", "No one can say" | 17 of 30 posts | Once a post. Otherwise say who tried, and what went wrong |
+
+And while drafting:
+
+- **Vary the rhythm.** Put a long, wandering sentence next to a short one. Sections should not
+  all be the same length or all open the same way.
+- **Have a reaction.** Say which theory seems weak, which detail is funny, what is odd about
+  the evidence. An opinion about the evidence is welcome. An invented fact never is.
+- **Use the plain word**, contractions, and the odd "which is strange, because" that people
+  actually say. Start a sentence with "And" or "But" when it wants one.
+- **Follow a tangent once**, if it is a good one. One odd detail that does not serve the
+  argument does more for the voice than any amount of polish.
+- **Avoid the stock phrases:** "not X, but Y", "it's worth noting", "a testament to", "sheds
+  light on", "in a world where", "the real story is", "tapestry", "delve". No summing-up
+  paragraph at the end.
+- **Do not open the way the last three posts opened.** If they all began with an excavation date,
+  begin with a person, a quotation or an object.
+
+Then read the draft through once as a stranger, and rewrite any sentence nobody would say aloud.
+
+**What this never means.** No made-up personal experience: no visits, no memories, no "when I
+first saw it". No deliberate mistakes. No claim that a particular person wrote the piece. The
+sourcing rules, the single-source rule and the citation gate all come first, and a livelier
+sentence that overstates the evidence is a worse sentence.
+
 **No em dashes.** Imran asked for this on 2026-08-13, after 461 of them piled up across the
 first 29 posts. Enforced by `check.py` for any post dated 2026-09-14 or later; the 16 posts
 published before that are grandfathered and must not be retro-edited.
@@ -258,7 +294,7 @@ lines render automatically and must not be stripped.
 ### 4b. Consider the Start Here page
 
 Almost everything about a new post wires itself up — nav, sitemap, RSS, related posts,
-prev/next, schema, analytics, the signup block. **The one exception is `/start-here/`**,
+prev/next, schema, analytics, the signup block, the home page, its topic page and All Articles. **The one exception is `/start-here/`**,
 which is hand-curated in the `START_HERE` list at the top of `build.py`.
 
 If a new post genuinely belongs in one of those sections, add it to that section's list as a
@@ -370,6 +406,10 @@ python build.py && python check.py
 git add -A && git commit -m "Backfill internal links for w/c <date>" && git push
 ```
 
+The "Continue the descent" block does part of this on its own: when a new post lists an older
+one in `related`, the older page starts linking forward to it. So choose `related` with that in
+mind, and prefer posts whose readers would want the new one.
+
 **Commit this separately from the posts.** It edits posts that are already public, so it is
 the one step with no future-date buffer behind it, and a separate commit is what makes it
 revertable on its own.
@@ -410,7 +450,10 @@ Its own commit, for the same reason as 7b: it changes a live page with no buffer
 change**: an unlogged one can never be judged, and it muddles the measurement of the next.
 
 **Then read RESULTS OF EARLIER CHANGES.** It compares each logged page's month before the
-change with a month starting a month after it, and gives a verdict. Put each new verdict in
+change with a month starting a month after it, and gives a verdict: HELPED, HURT, MIXED, or no
+clear change. Since 2026-12-30 it judges a page against how the untouched pages moved over the
+same weeks, because the whole site is growing and nearly everything looked like a success.
+Verdicts quoted in reports before that date used the old method. Put each new verdict in
 your report. When three or more results point the same way (putting the phrase first in the
 `seo_title` keeps helping, say, or new FAQ entries never do), propose it to Imran as a rule for
 this file. Do not edit this file yourself: a rule drawn from small numbers deserves a human
@@ -442,7 +485,7 @@ glance, and burying them in a tidy summary is how the safety model quietly stops
 python build.py --clean
 ```
 
-Last of all. It removes the built site (`dist/`, 40-odd MB), which only check.py needed.
+Last of all. It removes the built site (`dist/`, about 60 MB), which only check.py needed.
 GitHub builds its own copy to publish, so nothing is lost. Imran wants as little as possible
 kept on his machine: never leave scratch files, copies or downloads behind either.
 
