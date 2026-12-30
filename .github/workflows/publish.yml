@@ -17,6 +17,20 @@ on:
     # Buttondown before sending, so nobody gets a post twice.
     - cron: "5 9 * * *"      # 09:05 UTC
     - cron: "5 15 * * *"     # 15:05 UTC, backup if the morning run is dropped
+    #
+    # Extra chances, added 2026-12-30. Through November and December the 09:05 run
+    # started 8 to 10 hours late on a typical day and 21 hours late at worst. A
+    # start time costs nothing, so these spread the odds, and the early ones are
+    # meant to drift to just after 09:00. Each asks first whether a due post is
+    # missing from the live site (the `needed` job) and stops there if not. Odd
+    # minutes avoid the top-of-hour rush.
+    - cron: "23 2 * * *"
+    - cron: "41 4 * * *"
+    - cron: "17 6 * * *"
+    - cron: "52 7 * * *"
+    - cron: "38 11 * * *"
+    - cron: "11 13 * * *"
+    - cron: "47 17 * * *"
   push:
     branches: [main]
   workflow_dispatch:         # manual "publish now" button in the Actions tab
@@ -31,7 +45,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Pushes, manual runs and the two main daily runs always publish. The extra
+  # scheduled runs publish only if a post is due and not yet live. An unreachable
+  # site also counts as "publish": rebuilding is harmless.
+  needed:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" != "schedule" ] || [ "$CRON" = "5 9 * * *" ] || [ "$CRON" = "5 15 * * *" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif python tools/check_deployed.py --grace-hours 0; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: needed
+    if: needs.needed.outputs.publish == 'true'
     runs-on: ubuntu-latest
     steps:
       # Full history, not the default single commit. build.py dates each page in
@@ -62,7 +103,10 @@ jobs:
   # warning about the future, but a short runway must still turn the run red so
   # GitHub emails about it. The writing loop lives on a local machine and has
   # already failed silently once.
+  # Gated like build, so a short runway sends two emails a day rather than nine.
   runway:
+    needs: needed
+    if: needs.needed.outputs.publish == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -97,12 +141,23 @@ jobs:
           python build.py --live
           python tools/indexnow.py
 
-      # Email the newsletter list when a post goes live. Buttondown charges for
-      # its built-in RSS-to-email; its API is free, so we do it ourselves. The
-      # script no-ops when nothing published today, when the secret is absent,
-      # and when Buttondown already has an email with that subject.
+  # Email the newsletter list when a post goes live. Buttondown charges for its
+  # built-in RSS-to-email; its API is free, so we do it ourselves. The script
+  # no-ops when nothing published today and when Buttondown already has an email
+  # with that subject.
+  #
+  # Its own job since 2026-12-30. It used to be a step that was allowed to fail, so
+  # a newsletter that never went out still showed a green run. Now a failure turns
+  # the run red and GitHub emails Imran, and the site is already live by then.
+  email:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Email subscribers
-        continue-on-error: true
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: |

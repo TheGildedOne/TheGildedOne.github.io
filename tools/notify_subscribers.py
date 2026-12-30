@@ -12,8 +12,9 @@ Safety properties, in order of importance:
   * Duplicate-proof. Before sending it lists existing emails and matches on
     subject. The workflow can be re-run, or fire twice in a day, without a
     subscriber getting the same post twice.
-  * Never fails the caller. Any error is reported and the script exits 0. A
-    newsletter problem must never break publishing.
+  * Fails loudly. Any error exits 1, which turns the GitHub run red and emails
+    Imran. It cannot hold up publishing: it runs in its own job, after the site is
+    live. Until 2026-12-30 it always exited 0, so a missed newsletter looked fine.
   * Sends a teaser, not the post. Body is image + dek + link. A subscriber who
     reads the whole piece in their inbox never reaches the site.
 
@@ -74,7 +75,7 @@ def body_for(p):
                if share else "")
     return (
         f'{picture}'
-        f'<p>{p["dek"]}</p>'
+        f'<p>{build.esc(p["dek"])}</p>'
         f'<p><a href="{p["url"]}"><strong>Read it on Veiled Antiquity &#8594;</strong></a></p>'
         f'<hr>'
         f'<p style="font-size:13px;color:#777;">You are receiving this because you '
@@ -88,7 +89,8 @@ def main():
     if not KEY and not dry:
         print("  BUTTONDOWN_API_KEY is not set — skipping subscriber notification.")
         print("  Set it as a repository secret to enable this.")
-        return
+        # On GitHub the secret should exist, so its absence means emails have stopped.
+        return 1 if os.environ.get("GITHUB_ACTIONS") else 0
 
     cutoff = datetime.now() - timedelta(hours=LOOKBACK_HOURS)
     due = [p for p in build.load_posts() if cutoff <= p["dt"] <= datetime.now()]
@@ -118,7 +120,9 @@ def main():
 
     seen = existing_subjects(session)
     if seen is None:
-        return                                 # listing failed; do not risk a duplicate
+        return 1                               # listing failed; do not risk a duplicate
+
+    failed = 0
 
     for p in due:
         subject = p["title"]
@@ -137,11 +141,13 @@ def main():
         else:
             print(f"  FAILED ({r.status_code}) for {subject[:50]}")
             print(f"    {r.text[:300]}")
+            failed = 1
+    return failed
 
 
 if __name__ == "__main__":
     try:
-        main()
-    except Exception as e:                      # never break the deploy
-        print(f"  subscriber notification skipped: {e}")
-    sys.exit(0)
+        sys.exit(main() or 0)
+    except Exception as e:
+        print(f"  subscriber notification failed: {type(e).__name__}: {e}")
+        sys.exit(1)

@@ -18,6 +18,7 @@ from VA_DATA_DIR; prints a report and writes nothing.
 """
 
 import json
+import statistics
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -39,6 +40,11 @@ SHOW = 5
 REST_DAYS = 42
 # The "after" window starts a month on, so it holds no days from before the change.
 SETTLE_DAYS = 30
+# A page only gets a verdict if it moved further than most untouched pages did over
+# the same weeks: outside their middle half, on impressions or on position.
+COMPARE_MIN = 10          # impressions an untouched page needs before it counts
+COMPARE_PAGES = 8         # fewer comparison pages than this and there is no verdict
+POSITIONS = 2.0           # and never on a position change smaller than this
 # Below this many impressions in both windows, a difference is chance, not a result.
 JUDGE_MIN = 20
 
@@ -138,6 +144,47 @@ def candidates(data, log):
             print("      Google withheld the queries (too rare to name); work from the page's subject.")
 
 
+def untouched(before, after, logged):
+    """How the pages nobody changed moved between two folded snapshots.
+
+    Returns two lists: impressions as a multiple of what they were, and places
+    gained (positive is better). Pages in the change log are left out."""
+    growth, gained = [], []
+    for url, b in before.items():
+        a = after.get(url)
+        if "/posts/" not in url or slug_of(url) in logged or b["impressions"] < COMPARE_MIN:
+            continue
+        growth.append((a["impressions"] if a else 0) / b["impressions"])
+        if a and a["impressions"]:
+            gained.append(b["position"] - a["position"])
+    return growth, gained
+
+
+def judge(b, a, growth, gained):
+    """A verdict on one change, read against the normal spread of untouched pages.
+
+    Until 2026-12-30 this compared raw impressions before and after. The site was
+    growing fast, so nearly any page looked HELPED, including one that fell from
+    position 10.7 to 26.1. A plain average is no fairer: untouched pages ranged from
+    a tenth of their old impressions to ten times them. So a page has to land outside
+    the middle half of that range before the change gets any credit or blame."""
+    if max(a["impressions"], b["impressions"]) < JUDGE_MIN:
+        return "too little traffic to judge"
+    if b["impressions"] < COMPARE_MIN:
+        return "too little traffic before the change to judge"
+    if min(len(growth), len(gained)) < COMPARE_PAGES:
+        return "too few other pages to compare with"
+    low, _, high = statistics.quantiles(growth, n=4)
+    worse, _, better = statistics.quantiles(gained, n=4)
+    ratio = a["impressions"] / b["impressions"]
+    moved = b["position"] - a["position"] if a["impressions"] else 0.0
+    good = ratio > high or (moved > better and moved >= POSITIONS)
+    bad = ratio < low or (moved < worse and moved <= -POSITIONS)
+    if good and bad:
+        return "MIXED (impressions and position disagree)"
+    return "HELPED" if good else "HURT" if bad else "no clear change"
+
+
 def results(snaps, log):
     print("\n  RESULTS OF EARLIER CHANGES")
     if not log:
@@ -167,15 +214,13 @@ def results(snaps, log):
         a = fold(after["recent"]["pages"]).get(url, {"clicks": 0, "impressions": 0, "position": 0})
         print(f"      before: {b['impressions']} impr., {b['clicks']} clicks, pos {b['position']}"
               f"   after: {a['impressions']} impr., {a['clicks']} clicks, pos {a['position']}")
-        if max(a["impressions"], b["impressions"]) < JUDGE_MIN:
-            verdict = "too little traffic to judge"
-        elif a["clicks"] > b["clicks"] or a["impressions"] > b["impressions"] * 1.2:
-            verdict = "HELPED"
-        elif a["impressions"] < b["impressions"] * 0.8:
-            verdict = "HURT"
-        else:
-            verdict = "no clear change"
-        print(f"      verdict: {verdict}")
+        growth, gained = untouched(fold(before["recent"]["pages"]), fold(after["recent"]["pages"]),
+                                   {x["page"] for x in log})
+        if len(growth) >= 2 and b["impressions"]:
+            low, mid, high = statistics.quantiles(growth, n=4)
+            print(f"      impressions x{a['impressions'] / b['impressions']:.1f}; untouched pages "
+                  f"typically x{mid:.1f} (middle half x{low:.1f} to x{high:.1f})")
+        print(f"      verdict: {judge(b, a, growth, gained)}")
 
 
 def main():
