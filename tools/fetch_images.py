@@ -268,8 +268,8 @@ PICKS = {
         "A line drawing of the engraved back of an Etruscan bronze mirror: a group of standing figures, one young man bending to examine a liver in his hand while a bearded man leaning on a staff looks on, with the heads of horses along the top.",
         "A drawing of the Tuscania mirror, third century BCE. The young diviner is labelled Pava Tarchies, the older man Avl Tarchunus. Neither is labelled Tages. National Archaeological Museum, Florence."),
     "derveni-papyrus": (
-        "File:Derveni Papyrus - Fragments on display in the Archaelogical Museum of Thessaloniki.jpg",
-        "Blackened fragments of a carbonised papyrus roll mounted in rows under glass, faint Greek letters visible on some of them.",
+        "File:The Derveni Papyrus.jpg",
+        "Twelve charred black fragments of a papyrus roll laid out in two rows on a brightly lit panel in a dark museum case.",
         "Fragments of the Derveni Papyrus in the Archaeological Museum of Thessaloniki. The fire that preserved them burned away the bottom of every column."),
     "oracle-of-siwa": (
         "File:Siwa Oasis, Temple of the Oracle of Amun, Egypt.jpg",

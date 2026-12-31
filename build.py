@@ -822,7 +822,9 @@ def build_site(posts: list):
             items = "\n".join(
                 f'<li><a href="#{hid}">{re.sub(r"<[^>]+>", "", htxt)}</a></li>' for hid, htxt in heads
             )
-            toc = f'<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">In this piece</h2><ol>{items}</ol></nav>'
+            # Folded by default, so the first sentence is not a screen further down.
+            toc = ('<nav class="toc" aria-label="In this piece"><details><summary>In this piece'
+                   f'<span class="toc-count">{len(heads)} sections</span></summary><ol>{items}</ol></details></nav>')
 
         article = render(post_tpl, {
             "title": esc(p["title"]),
@@ -873,8 +875,8 @@ def build_site(posts: list):
     # at 63 posts was a 35,000px scroll on a phone. Everything is still two clicks
     # away through the topics and /archive/; check.py makes sure of that.
     home = f"""<header class="hero">
-  <h1>Veiled<span class="hero-break"> </span>Antiquity</h1>
-  <p class="hero-dek">{esc(SITE['description'])}</p>
+  <h1>Mystery cults, forbidden rites and lost knowledge</h1>
+  <p class="hero-dek">Stories from the ancient world: where they come from, and where the evidence runs out.</p>
   <p class="hero-actions"><a class="btn btn-solid" href="/start-here/">New here? Start here</a><a class="btn" href="/archive/">Browse all {len(posts)} articles</a></p>
 </header>"""
 
@@ -889,6 +891,11 @@ def build_site(posts: list):
                       f'<img class="lead-img" src="{lead_img["file"]}" alt="{esc(lead_img["alt"])}" '
                       f'width="{lead_img["width"]}" height="{lead_img["height"]}" '
                       f'fetchpriority="high" decoding="async"></picture>') if lead_img else ""
+        # Say what the picture is: it is not always the object in the headline.
+        # Tags are stripped because this sits inside the card's own link.
+        if lead_img:
+            lead_cap = re.sub(r"<[^>]+>", "", lead_img["caption"])
+            lead_thumb = f'<div class="lead-pic">{lead_thumb}<p class="lead-cap">{lead_cap}</p></div>'
         home += f"""
 <section class="lead" aria-labelledby="lead-h">
   <h2 class="section-label" id="lead-h">Newest article</h2>

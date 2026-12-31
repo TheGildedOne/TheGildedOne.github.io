@@ -180,6 +180,8 @@ CHANGE LOG
                hours late. Failed newsletter emails now raise an alarm. Page-change verdicts
                are measured against the rest of the site. Writing notes for a more human
                voice. Fixed stray code showing in seven posts and the unreadable footer links.
+               Later the same day: shorter page tops, topics as one swipeable row on phones,
+               a contents list that opens on tap, and clearer small text.
 
   7 Dec 2026   Weekly SEO job moved from Saturday 06:00 UTC to Friday 19:23 UTC. GitHub
                was starting it 7-9 hours late, after the loop had already read the

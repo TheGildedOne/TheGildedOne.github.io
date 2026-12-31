@@ -58,6 +58,8 @@
   </a>
   <nav class="nav" aria-label="Primary">{{nav}}</nav>
   <nav class="topics" aria-label="Topics">{{topics_nav}}</nav>
+  <!-- On a phone the topics are one row that scrolls sideways: start it at the current one. -->
+  <script>(function(){var t=document.querySelector('.topics'),a=t.querySelector('[aria-current]');if(a)t.scrollLeft=a.offsetLeft-t.offsetLeft-18})()</script>
 </header>
 
 <main id="main">
