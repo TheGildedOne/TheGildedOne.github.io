@@ -383,6 +383,18 @@ PICKS = {
         "File:Codex Tchacos p33.jpg",
         "A brown, torn papyrus page with holes and ragged edges, covered in lines of neat Coptic handwriting.",
         "Codex Tchacos, page 33: the opening of the Gospel of Judas, in Coptic."),
+    "bath-curse-tablets": (
+        "File:Roman baths 2014 58.jpg",
+        "A nearly square sheet of dull grey metal with a notch in one side, creased by four horizontal folds and covered in faint scratched writing.",
+        "A curse tablet from the sacred spring at Bath, about a stolen cloak and bathing tunic. The creases show how it was folded before it went in."),
+    "porta-maggiore-basilica": (
+        "File:The Apse of the Basilica 02.jpg",
+        "A curved plaster apse with low white reliefs of figures above a stormy sea, and below them a winged Victory holding out a wreath.",
+        "The apse of the underground basilica. The veiled woman stepping down at the right is usually identified as Sappho, with Victory on the wall below."),
+    "ephesia-grammata": (
+        "File:The Artemis of Ephesus.jpg",
+        "A white marble statue of a goddess with a tall crown, rows of egg-shaped ornaments across her chest and a tight skirt carved with animals.",
+        "Artemis of Ephesus, a marble copy of the second century CE. One ancient scholar said the letters were written on her feet, belt and crown."),
 }
 
 

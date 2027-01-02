@@ -70,6 +70,12 @@ ANCIENT = {
 # here must at least have a valid check digit, and main() refuses to run if one
 # does not.
 VERIFIED_BY_HAND = {
+    "Evidence for Written Celtic from Roman Britain: A Linguistic Analysis of Tabellae Sulis 14 and 18":
+        "A. Mullen, Studia Celtica 41 (2007), 31-45. Absent from Crossref and "
+        "OpenAlex. Title confirmed by its ResearchGate and Academia.edu records; "
+        "volume and pages 31-45 by the Roman Inscriptions of Britain bibliography "
+        "for Tab. Sulis 14 and 18 and Ingenta's contents page (a few later works "
+        "cite 29-43 instead). Full text not read. Checked 2027-01-02.",
     "The Curse Tablets":
         "R. S. O. Tomlin, chapter 4 of B. Cunliffe (ed.), 'The Temple of Sulis "
         "Minerva at Bath, II: Finds from the Sacred Spring' (Oxford University "

@@ -1244,5 +1244,47 @@
     "avif": "/static/img/gospel-of-judas.avif",
     "avif_700": "/static/img/gospel-of-judas-700.avif",
     "share": "/static/img/gospel-of-judas-share.jpg"
+  },
+  "bath-curse-tablets": {
+    "file": "/static/img/bath-curse-tablets.jpg",
+    "alt": "A nearly square sheet of dull grey metal with a notch in one side, creased by four horizontal folds and covered in faint scratched writing.",
+    "caption": "A curse tablet from the sacred spring at Bath, about a stolen cloak and bathing tunic. The creases show how it was folded before it went in.",
+    "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roman_baths_2014_58.jpg",
+    "width": 1400,
+    "height": 933,
+    "card": "/static/img/bath-curse-tablets-card.jpg",
+    "avif": "/static/img/bath-curse-tablets.avif",
+    "avif_700": "/static/img/bath-curse-tablets-700.avif",
+    "share": "/static/img/bath-curse-tablets-share.jpg"
+  },
+  "porta-maggiore-basilica": {
+    "file": "/static/img/porta-maggiore-basilica.jpg",
+    "alt": "A curved plaster apse with low white reliefs of figures above a stormy sea, and below them a winged Victory holding out a wreath.",
+    "caption": "The apse of the underground basilica. The veiled woman stepping down at the right is usually identified as Sappho, with Victory on the wall below.",
+    "credit": "MumblerJamie",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Apse_of_the_Basilica_02.jpg",
+    "width": 1400,
+    "height": 2489,
+    "card": "/static/img/porta-maggiore-basilica-card.jpg",
+    "avif": "/static/img/porta-maggiore-basilica.avif",
+    "avif_700": "/static/img/porta-maggiore-basilica-700.avif",
+    "share": "/static/img/porta-maggiore-basilica-share.jpg"
+  },
+  "ephesia-grammata": {
+    "file": "/static/img/ephesia-grammata.jpg",
+    "alt": "A white marble statue of a goddess with a tall crown, rows of egg-shaped ornaments across her chest and a tight skirt carved with animals.",
+    "caption": "Artemis of Ephesus, a marble copy of the second century CE. One ancient scholar said the letters were written on her feet, belt and crown.",
+    "credit": "Blcksprt",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Artemis_of_Ephesus.jpg",
+    "width": 1400,
+    "height": 2100,
+    "card": "/static/img/ephesia-grammata-card.jpg",
+    "avif": "/static/img/ephesia-grammata.avif",
+    "avif_700": "/static/img/ephesia-grammata-700.avif",
+    "share": "/static/img/ephesia-grammata-share.jpg"
   }
 }
