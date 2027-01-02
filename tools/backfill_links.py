@@ -112,7 +112,7 @@ ALIASES = {
     "dice-oracles-anatolia": ["dice oracle", "knucklebone oracle", "astragalomancy"],
     "sortes-astrampsychi": ["Sortes Astrampsychi", "Astrampsychus"],
     "anna-perenna-fountain": ["Anna Perenna"],
-    "getty-hexameters": ["Getty Hexameters", "Ephesia grammata", "Ephesian letters"],
+    "getty-hexameters": ["Getty Hexameters"],
     "phrygian-confession-inscriptions": ["confession inscriptions", "confession stelai"],
     "apollonius-of-tyana": ["Apollonius of Tyana"],
     "astrologers-expelled-rome": ["Thrasyllus", "Libo Drusus"],
@@ -147,6 +147,9 @@ ALIASES = {
     "london-mithraeum": ["London Mithraeum", "Walbrook"],
     "amphiareion-oropos": ["Amphiareion", "Oropos", "Amphiaraos", "Amphiaraus"],
     "gospel-of-judas": ["Gospel of Judas", "Codex Tchacos"],
+    "bath-curse-tablets": ["Aquae Sulis", "Sulis Minerva"],
+    "porta-maggiore-basilica": ["Porta Maggiore", "Statilius Taurus"],
+    "ephesia-grammata": ["Ephesia grammata", "Ephesian letters"],
 }
 
 # Phrases too generic to be a good anchor even when they match a post's keyword.
